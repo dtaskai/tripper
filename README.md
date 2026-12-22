@@ -193,7 +193,7 @@ Everything lives in `profile.yaml` (your copy of [`profile.example.yaml`](profil
 | `home` | home airport and city, alternative airports with transfer cost and time, and how much cheaper an alternative must be (`min_saving_eur`) |
 | `travellers`, `currency` | default party size and display currency |
 | `flights` | max stops, cabin bag only, earliest departure, cabin |
-| `stays` | Airbnb and/or hotels, minimum ratings, privacy, transit minutes to the centre; `rural` limits for car mode |
+| `stays` | source preference (`prefer: airbnb`: hotels only when no Airbnb fits or one is over `prefer_margin_pct` cheaper), minimum ratings, privacy, transit minutes to the centre; `rural` limits for car mode |
 | `car` | fuel use, fuel price per country, daily sightseeing km, max driving hours per day, transmission |
 | `ground` | when a train or bus beats a flight, airport overhead hours |
 | `scoring` | value of your time (€/h), per-stop penalty, how much pricier the comfort bundle may be |
@@ -206,7 +206,7 @@ A small, dependency-light helper (`httpx`, `pyyaml`, `python-dotenv`) that the s
 
 | Command | Does | Source |
 |---|---|---|
-| `profile` | print `profile.yaml` as JSON | local |
+| `profile` | print `profile.yaml` (or the example) as JSON | local |
 | `new` | create `trips/<slug>/` | local |
 | `grid` · `split` | candidate (depart, return) pairs · check-in/out per city | local |
 | `flights` · `hotels` · `omio` | Google Flights / Google Hotels / Omio trains and buses | SerpApi |
@@ -243,7 +243,7 @@ Responses are cached per trip in `trips/<slug>/cache/`. Repeating a call with th
 
 - **Keys live only in `.env`**, which is gitignored. Nothing in the repo reads or prints them except to send them to their API.
 - **Keys never touch disk elsewhere.** `api_key` / `key` parameters are stripped before responses are cached, and redacted from error messages.
-- **Your trips stay local.** `trips/*` (plans, scout results, raw responses) and `data/*` (quota counters) are gitignored; only `.gitkeep` placeholders are committed.
+- **Your trips stay local.** `profile.yaml` (your home airport and defaults), `trips/*` (plans, scout results, raw responses) and `data/*` (quota counters) are gitignored; only `.gitkeep` placeholders are committed.
 - **Research only.** The skill and every scout are instructed never to book, pay, log in or type personal data on any site.
 - **CI scans for secrets** with [gitleaks](https://github.com/gitleaks/gitleaks) on every push and pull request.
 
