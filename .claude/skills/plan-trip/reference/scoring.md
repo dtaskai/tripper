@@ -25,10 +25,12 @@ All three use the same travel dates; they differ in which option is picked per c
 | Component | cheapest | best_value | comfort |
 |---|---|---|---|
 | Flights | lowest price passing filters | lowest flight value cost | direct if one exists, departure 08:00–20:00, then lowest value cost |
-| Stays | lowest total price | lowest stay value cost | rating ≥ 9.0/10 or ≥ 4.8/5, ≤ 10 min to centre, entire home or 4★+, then lowest price |
+| Stays (see source preference below) | lowest total price | lowest stay value cost | rating ≥ 9.0/10 or ≥ 4.8/5, ≤ 10 min to centre, entire home or 4★+, then lowest price |
 | Ground | lowest price | lowest leg value cost | fastest door-to-door, then fewest changes |
 | Transfers | public transport | public transport unless taxi saves > 30 min for < €25 | taxi/rideshare (estimated) |
 | Car (car mode) | lowest total, any transmission | lowest total with sensible local insurance (e.g. gravel protection in Iceland), company rated ≥ 8/10 or 4/5 | automatic, compact SUV/4x4, low-excess insurance, then lowest price |
+
+**Stay source preference** (`stays.prefer`, default airbnb): for each pick (cheapest, best value, comfort), choose the best Airbnb that passes the filters. Use a hotel, guesthouse or other source only if no Airbnb passes, or if its metric (price for cheapest, value cost for best value) is more than `stays.prefer_margin_pct` lower than the Airbnb's. Say which applied in the pick's notes.
 
 In car mode, transfers are usually just the rental pickup at the airport: no transfer items. Stays' comfort rule uses ≤ `stays.rural.comfort_max_drive_minutes` drive to the base instead of ≤ 10 min to the centre.
 
