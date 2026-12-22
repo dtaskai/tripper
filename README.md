@@ -135,7 +135,7 @@ sequenceDiagram
 ### 2. Clone and install
 
 ```bash
-git clone https://github.com/<you>/tripper.git
+git clone https://github.com/dtaskai/tripper.git
 cd tripper
 uv sync                      # creates .venv with tripper + pytest
 uv run tripper --help        # sanity check
