@@ -177,3 +177,24 @@ def test_slim_hotels_links_dated_price_page_not_homepage():
     q = parse_qs(urlparse(p["url"]).query)["q"][0]
     assert p["url"].startswith("https://www.google.com/travel/search?")
     assert "Fisherinn Guesthouse" in q and "2027-04-04" in q and "2027-04-06" in q
+
+
+def test_profile_falls_back_to_example(tmp_path, monkeypatch):
+    from tripper import config
+
+    (tmp_path / "profile.example.yaml").write_text("home: {airport: AMS}\n")
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    assert config.profile()["home"]["airport"] == "AMS"  # fresh clone: example is used
+    (tmp_path / "profile.yaml").write_text("home: {airport: BUD}\n")
+    assert config.profile()["home"]["airport"] == "BUD"  # your own profile wins
+
+
+def test_example_profile_has_every_section_of_the_real_one():
+    import yaml
+    from tripper.config import ROOT
+
+    example = yaml.safe_load((ROOT / "profile.example.yaml").read_text())
+    real = ROOT / "profile.yaml"
+    if real.exists():
+        assert set(yaml.safe_load(real.read_text())) <= set(example)
+    assert {"home", "limits", "stays", "car", "scoring"} <= set(example)

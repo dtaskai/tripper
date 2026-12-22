@@ -8,6 +8,9 @@
 secrets*/
 credentials*.json
 
+# Your personal defaults (copy profile.example.yaml)
+profile.yaml
+
 # Claude Code: per-machine permissions / local overrides
 .claude/settings.local.json
 .claude/*.local.*

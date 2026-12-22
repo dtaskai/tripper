@@ -28,7 +28,11 @@ def env(name: str) -> str:
 
 
 def profile() -> dict:
-    with open(ROOT / "profile.yaml") as f:
+    """Your profile.yaml (gitignored); on a fresh clone, profile.example.yaml."""
+    path = ROOT / "profile.yaml"
+    if not path.exists():
+        path = ROOT / "profile.example.yaml"
+    with open(path) as f:
         return yaml.safe_load(f)
 
 

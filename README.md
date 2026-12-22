@@ -162,7 +162,11 @@ uv run tripper quota --sync  # confirms SerpApi works and syncs usage
 
 ### 4. Set your defaults
 
-Edit [`profile.yaml`](profile.yaml). At minimum set `home.airport`, `home.city`, `home.alternatives` and `currency`. See [Configuration](#configuration).
+```bash
+cp profile.example.yaml profile.yaml   # profile.yaml is gitignored
+```
+
+Then edit `profile.yaml`. Until it exists, tripper uses the example (home: Amsterdam). At minimum set `home.airport`, `home.city`, `home.alternatives` and `currency`. See [Configuration](#configuration).
 
 ### 5. Plan a trip
 
@@ -182,7 +186,7 @@ Follow up in the same session: *"cheaper stay in Tórshavn"*, *"what if we leave
 
 ## Configuration
 
-Everything lives in [`profile.yaml`](profile.yaml); anything you say in `/plan-trip` overrides it for that trip.
+Everything lives in `profile.yaml` (your copy of [`profile.example.yaml`](profile.example.yaml)); anything you say in `/plan-trip` overrides it for that trip.
 
 | Section | Controls |
 |---|---|
@@ -264,7 +268,7 @@ tripper/
 │   ├── quota.py · cache.py      # free-tier limiter · on-disk cache with key stripping
 │   └── config.py                # profile.yaml + .env loading
 ├── tests/                       # pytest, no network
-├── profile.yaml                 # your defaults
+├── profile.example.yaml         # example defaults; copy to profile.yaml (gitignored)
 ├── trips/                       # generated plans (gitignored)
 └── data/                        # quota counters (gitignored)
 ```

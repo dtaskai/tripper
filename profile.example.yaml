@@ -1,0 +1,82 @@
+# Example defaults. Copy to profile.yaml (gitignored) and make it yours:
+#   cp profile.example.yaml profile.yaml
+# Until profile.yaml exists, tripper uses this file.
+# Anything you say in /plan-trip overrides these for that trip.
+
+home:
+  airport: AMS               # your home airport (IATA code)
+  city: Amsterdam
+  # Alternative departure airports, used only when they beat your home airport by
+  # at least min_saving_eur AFTER adding the transfer cost.
+  alternatives:
+    - airport: EIN
+      transfer: "Amsterdam → Eindhoven Airport, train + bus"
+      transfer_hours: 1.75
+      transfer_eur_estimate: 25
+    - airport: BRU
+      transfer: "Amsterdam → Brussels Airport, train"
+      transfer_hours: 2.5
+      transfer_eur_estimate: 35
+  min_saving_eur: 60
+
+travellers:
+  adults: 1
+
+currency: EUR
+
+flights:
+  max_stops: 1               # 0 = direct only
+  cabin_bag_only: true       # add checked-bag fees only if asked
+  earliest_departure: "07:00"
+  cabin: ECONOMY
+
+stays:
+  types: [airbnb, hotel]
+  prefer: airbnb             # pick Airbnb whenever one passes the filters…
+  prefer_margin_pct: 15      # …unless another source's value cost is this much lower
+  min_rating_10: 8.0         # Booking-style score
+  min_rating_5: 4.5          # Airbnb / Google stars
+  min_privacy: private_room  # private_room | entire_home
+  max_transit_minutes_to_centre: 20
+  # Rural mode (scenic regions with a car, e.g. South Iceland): location is judged by
+  # drive time to the base town / that stretch's sights instead of transit to a centre.
+  rural:
+    max_drive_minutes_to_base: 30
+    comfort_max_drive_minutes: 15
+
+car:
+  # Used when a trip is in car mode. Rental prices come from the car-scout (no API).
+  fuel_l_per_100km: 7.0          # compact petrol/diesel; 4x4 SUV ~9
+  fuel_price_eur_per_l:          # estimated pump prices; refresh when planning
+    default: 1.80
+    IS: 2.30                     # Iceland
+    FO: 1.60                     # Faroe Islands
+    "NO": 2.00
+  sightseeing_km_per_day: 60     # detours to sights on top of base-to-base driving
+  max_drive_hours_per_day: 5     # keep driving days scenic, not a slog
+  transmission: any              # any | automatic
+
+ground:
+  # Prefer train/bus over a flight if it is no more than this many hours slower door-to-door.
+  prefer_ground_within_hours: 1.5
+  airport_overhead_hours: 2.5   # check-in, security, getting to/from airport
+
+scoring:
+  # Used for the "best value" bundle: €-equivalent of one hour of your time.
+  value_of_time_eur_per_hour: 15
+  penalty_per_stop_eur: 25
+  # Comfort bundle may cost at most this much more than the cheapest bundle.
+  comfort_max_premium_pct: 70
+
+search:
+  time_budget_minutes: 15
+  max_date_combinations_live: 6   # stage 2: live-checked date candidates
+
+# Hard local limits, deliberately BELOW each free tier. The CLI refuses past them.
+# Google's free monthly calls are per billing account (Essentials 10k / Pro 5k /
+# Enterprise 1k per SKU); we assume the strictest tier for every call we make.
+limits:
+  serpapi:        {per: month, limit: 240, warn_at: 200}   # free plan: 250
+  google_routes:  {per: month, limit: 500, warn_at: 400}   # free: ≥1,000
+  google_places:  {per: month, limit: 500, warn_at: 400}   # free: ≥1,000
+  open_meteo:     {per: day,   limit: 1000, warn_at: 800}  # free non-commercial: 10,000/day
