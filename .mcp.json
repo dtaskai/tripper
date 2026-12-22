@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "kiwi": {
+      "type": "http",
+      "url": "https://mcp.kiwi.com"
+    },
+    "airbnb": {
+      "command": "npx",
+      "args": ["-y", "@openbnb/mcp-server-airbnb", "--ignore-robots-txt"]
+    },
+    "fli": {
+      "command": "uvx",
+      "args": ["--from", "flights[mcp]", "fli-mcp"]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+# ── Secrets ──────────────────────────────────────────────
+# API keys live only in .env (copy from .env.example).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*/
+credentials*.json
+
+# Claude Code: per-machine permissions / local overrides
+.claude/settings.local.json
+.claude/*.local.*
+CLAUDE.local.md
+
+# ── Personal trip data ───────────────────────────────────
+# Plans, scout results and raw API responses are yours, not the repo's.
+trips/*
+!trips/.gitkeep
+# Quota counter
+data/*
+!data/.gitkeep
+
+# ── Python ───────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# ── Node (npx MCP servers) ───────────────────────────────
+node_modules/
+
+# ── OS / editors ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

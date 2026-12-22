@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="tripper architecture: the /plan-trip skill fans out to stay, leg and car scouts, which call MCP servers and the quota-guarded tripper CLI, which call external sources; results land in trips/slug/">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8fb0d4"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ffcf7a"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d3a"/>
+      <stop offset="1" stop-color="#132f55"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="760" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="760" rx="24" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" fill="#e6efff">
+
+    <!-- ── Row A: you + skill ─────────────────────────── -->
+    <text x="40" y="58" font-size="13" font-weight="700" fill="#8fb0d4" letter-spacing="1.5">ORCHESTRATION</text>
+
+    <rect x="40" y="80" width="140" height="120" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#8fb0d4" stroke-opacity="0.5"/>
+    <circle cx="110" cy="118" r="14" fill="none" stroke="#cfe2f7" stroke-width="2"/>
+    <path d="M86 160 C 86 140, 134 140, 134 160" fill="none" stroke="#cfe2f7" stroke-width="2"/>
+    <text x="110" y="186" font-size="15" font-weight="700" text-anchor="middle">You</text>
+    <line x1="180" y1="140" x2="218" y2="140" stroke="#8fb0d4" stroke-width="2" marker-end="url(#a)"/>
+
+    <rect x="220" y="80" width="680" height="120" rx="14" fill="#ffcf7a" fill-opacity="0.08" stroke="#ffcf7a" stroke-opacity="0.75"/>
+    <text x="240" y="110" font-size="18" font-weight="800" fill="#fff4de">/plan-trip</text>
+    <text x="336" y="110" font-size="14" fill="#e9d6b0">skill · runs in your Claude Code session · reads profile.yaml</text>
+    <g font-size="12" font-weight="600" text-anchor="middle">
+      <rect x="240" y="140" width="88" height="34" rx="8" fill="#0b1d3a" stroke="#ffcf7a" stroke-opacity="0.45"/><text x="284" y="162">0 Profile</text>
+      <rect x="334" y="140" width="88" height="34" rx="8" fill="#0b1d3a" stroke="#ffcf7a" stroke-opacity="0.45"/><text x="378" y="162">1 Route</text>
+      <rect x="428" y="140" width="88" height="34" rx="8" fill="#0b1d3a" stroke="#ffcf7a" stroke-opacity="0.45"/><text x="472" y="162">2 Date sweep</text>
+      <rect x="522" y="140" width="88" height="34" rx="8" fill="#0b1d3a" stroke="#ffcf7a" stroke-opacity="0.45"/><text x="566" y="162">3 Live fares</text>
+      <rect x="616" y="140" width="88" height="34" rx="8" fill="#ffcf7a" fill-opacity="0.22" stroke="#ffcf7a"/><text x="660" y="162" fill="#fff4de">4 Fan-out</text>
+      <rect x="710" y="140" width="88" height="34" rx="8" fill="#0b1d3a" stroke="#ffcf7a" stroke-opacity="0.45"/><text x="754" y="162">5 Bundles</text>
+      <rect x="804" y="140" width="80" height="34" rx="8" fill="#0b1d3a" stroke="#ffcf7a" stroke-opacity="0.45"/><text x="844" y="162">6 Write</text>
+    </g>
+
+    <!-- fan-out bracket -->
+    <path d="M660 174 V226 M176 226 H763" fill="none" stroke="#ffcf7a" stroke-width="2" stroke-opacity="0.8"/>
+    <line x1="176" y1="226" x2="176" y2="252" stroke="#ffcf7a" stroke-width="2" marker-end="url(#ao)"/>
+    <line x1="470" y1="226" x2="470" y2="252" stroke="#ffcf7a" stroke-width="2" marker-end="url(#ao)"/>
+    <line x1="763" y1="226" x2="763" y2="252" stroke="#ffcf7a" stroke-width="2" marker-end="url(#ao)"/>
+    <text x="676" y="218" font-size="12" fill="#e9d6b0" font-style="italic">parallel, in one message</text>
+
+    <!-- ── Row B: subagents ───────────────────────────── -->
+    <text x="40" y="244" font-size="13" font-weight="700" fill="#8fb0d4" letter-spacing="1.5">SUBAGENTS</text>
+    <g>
+      <rect x="40" y="254" width="273" height="82" rx="14" fill="#7fd1a8" fill-opacity="0.08" stroke="#7fd1a8" stroke-opacity="0.75"/>
+      <text x="60" y="282" font-size="16" font-weight="800" fill="#e6f6ee">stay-scout</text>
+      <text x="160" y="282" font-size="12" fill="#a8d9c0">× one per city / base</text>
+      <text x="60" y="306" font-size="12.5" fill="#cfe2f7">Airbnb + hotels, rating &amp; privacy</text>
+      <text x="60" y="324" font-size="12.5" fill="#cfe2f7">filters, transit / drive to centre</text>
+
+      <rect x="333" y="254" width="273" height="82" rx="14" fill="#7fd1a8" fill-opacity="0.08" stroke="#7fd1a8" stroke-opacity="0.75"/>
+      <text x="353" y="282" font-size="16" font-weight="800" fill="#e6f6ee">leg-scout</text>
+      <text x="443" y="282" font-size="12" fill="#a8d9c0">× one per hop / transfer</text>
+      <text x="353" y="306" font-size="12.5" fill="#cfe2f7">trains, buses, flights, airport</text>
+      <text x="353" y="324" font-size="12.5" fill="#cfe2f7">transfers on a fixed date</text>
+
+      <rect x="626" y="254" width="274" height="82" rx="14" fill="#7fd1a8" fill-opacity="0.08" stroke="#7fd1a8" stroke-opacity="0.75"/>
+      <text x="646" y="282" font-size="16" font-weight="800" fill="#e6f6ee">car-scout</text>
+      <text x="734" y="282" font-size="12" fill="#a8d9c0">× car mode only</text>
+      <text x="646" y="306" font-size="12.5" fill="#cfe2f7">rental days, drive legs between</text>
+      <text x="646" y="324" font-size="12.5" fill="#cfe2f7">bases, fuel estimate</text>
+    </g>
+
+    <!-- tool-call bus -->
+    <line x1="176" y1="336" x2="176" y2="364" stroke="#8fb0d4" stroke-width="2"/>
+    <line x1="470" y1="336" x2="470" y2="364" stroke="#8fb0d4" stroke-width="2"/>
+    <line x1="763" y1="336" x2="763" y2="364" stroke="#8fb0d4" stroke-width="2"/>
+    <line x1="60" y1="364" x2="880" y2="364" stroke="#8fb0d4" stroke-width="2"/>
+    <text x="192" y="356" font-size="11.5" fill="#8fb0d4" font-style="italic">tool calls from the skill and every scout</text>
+    <line x1="165" y1="364" x2="165" y2="398" stroke="#8fb0d4" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="505" y1="364" x2="505" y2="398" stroke="#8fb0d4" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="810" y1="364" x2="810" y2="398" stroke="#8fb0d4" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a)"/>
+
+    <!-- ── Row C: tools ───────────────────────────────── -->
+    <!-- MCP servers -->
+    <rect x="40" y="400" width="250" height="150" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#8fb0d4" stroke-opacity="0.6"/>
+    <text x="60" y="428" font-size="15" font-weight="800">MCP servers</text>
+    <text x="164" y="428" font-size="12" fill="#8fb0d4">.mcp.json</text>
+    <g font-size="12.5">
+      <rect x="60" y="442" width="210" height="28" rx="7" fill="#0b1d3a"/><text x="72" y="461" font-weight="700">kiwi</text><text x="110" y="461" fill="#a9c2de">live fares + booking links</text>
+      <rect x="60" y="476" width="210" height="28" rx="7" fill="#0b1d3a"/><text x="72" y="495" font-weight="700">fli</text><text x="110" y="495" fill="#a9c2de">Google Flights date sweep</text>
+      <rect x="60" y="510" width="210" height="28" rx="7" fill="#0b1d3a"/><text x="72" y="529" font-weight="700">airbnb</text><text x="126" y="529" fill="#a9c2de">listings, dated prices</text>
+    </g>
+
+    <!-- tripper CLI -->
+    <rect x="310" y="400" width="390" height="150" rx="14" fill="#5aa9ff" fill-opacity="0.08" stroke="#5aa9ff" stroke-opacity="0.8"/>
+    <text x="330" y="428" font-size="15" font-weight="800" fill="#e3f0ff">tripper CLI</text>
+    <text x="424" y="428" font-size="12" fill="#8fb0d4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">uv run tripper …</text>
+    <g font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="#d6e8ff">
+      <rect x="330" y="442" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="371" y="460">serp</text>
+      <rect x="419" y="442" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="460" y="460">maps</text>
+      <rect x="508" y="442" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="549" y="460">weather/fx</text>
+      <rect x="597" y="442" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="638" y="460">links</text>
+      <rect x="330" y="474" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="371" y="492">grid</text>
+      <rect x="419" y="474" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="460" y="492">car</text>
+      <rect x="508" y="474" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="549" y="492">totals</text>
+      <rect x="597" y="474" width="83" height="26" rx="6" fill="#0b1d3a"/><text x="638" y="492">config</text>
+    </g>
+    <rect x="330" y="510" width="350" height="28" rx="7" fill="#ffcf7a" fill-opacity="0.14" stroke="#ffcf7a" stroke-opacity="0.7"/>
+    <path d="M344 516 L352 513 L360 516 V523 C 360 528, 352 532, 352 532 C 352 532, 344 528, 344 523 Z" fill="#ffcf7a"/>
+    <text x="368" y="529" font-size="12" fill="#fff4de" font-weight="600">quota guard · disk cache · key redaction</text>
+
+    <!-- Chrome fallback -->
+    <rect x="720" y="400" width="180" height="150" rx="14" fill="#ffffff" fill-opacity="0.03" stroke="#8fb0d4" stroke-opacity="0.5" stroke-dasharray="6 5"/>
+    <text x="740" y="428" font-size="15" font-weight="800">Claude in Chrome</text>
+    <text x="740" y="456" font-size="12.5" fill="#a9c2de">fallback, read-only</text>
+    <text x="740" y="482" font-size="12.5" fill="#a9c2de">rental-car prices,</text>
+    <text x="740" y="500" font-size="12.5" fill="#a9c2de">gaps when an API</text>
+    <text x="740" y="518" font-size="12.5" fill="#a9c2de">is down or out of</text>
+    <text x="740" y="536" font-size="12.5" fill="#a9c2de">quota</text>
+
+    <!-- ── Row D: external sources ────────────────────── -->
+    <g stroke="#8fb0d4" stroke-width="1.5" stroke-opacity="0.7" fill="none">
+      <path d="M165 550 L89 614" marker-end="url(#a)"/>
+      <path d="M165 550 L197 614" marker-end="url(#a)"/>
+      <path d="M165 550 L305 614" marker-end="url(#a)"/>
+      <path d="M505 550 L413 614" marker-end="url(#a)"/>
+      <path d="M505 550 L521 614" marker-end="url(#a)"/>
+      <path d="M505 550 L629 614" marker-end="url(#a)"/>
+      <path d="M505 550 L737 614" marker-end="url(#a)"/>
+      <path d="M505 550 L845 614" marker-end="url(#a)"/>
+    </g>
+    <text x="900" y="600" font-size="13" font-weight="700" fill="#8fb0d4" letter-spacing="1.5" text-anchor="end">SOURCES</text>
+    <g text-anchor="middle">
+      <rect x="40"  y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="89"  y="639" font-size="13" font-weight="700">Kiwi.com</text><text x="89"  y="658" font-size="11" fill="#8fb0d4">free MCP</text>
+      <rect x="148" y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="197" y="639" font-size="13" font-weight="700">G. Flights</text><text x="197" y="658" font-size="11" fill="#8fb0d4">via fli</text>
+      <rect x="256" y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="305" y="639" font-size="13" font-weight="700">Airbnb</text><text x="305" y="658" font-size="11" fill="#8fb0d4">via openbnb</text>
+      <rect x="364" y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="413" y="639" font-size="13" font-weight="700">SerpApi</text><text x="413" y="658" font-size="11" fill="#8fb0d4">flights·hotels·omio</text>
+      <rect x="472" y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="521" y="639" font-size="13" font-weight="700">G. Routes</text><text x="521" y="658" font-size="11" fill="#8fb0d4">transit · drive</text>
+      <rect x="580" y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="629" y="639" font-size="13" font-weight="700">G. Places</text><text x="629" y="658" font-size="11" fill="#8fb0d4">sights · areas</text>
+      <rect x="688" y="616" width="98" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="737" y="639" font-size="13" font-weight="700">Open-Meteo</text><text x="737" y="658" font-size="11" fill="#8fb0d4">weather · free</text>
+      <rect x="796" y="616" width="104" height="54" rx="10" fill="#ffffff" fill-opacity="0.07"/><text x="848" y="639" font-size="13" font-weight="700">Frankfurter</text><text x="848" y="658" font-size="11" fill="#8fb0d4">FX · free</text>
+    </g>
+
+    <!-- ── Outputs ─────────────────────────────────────── -->
+    <rect x="930" y="80" width="230" height="590" rx="14" fill="#b8a6ff" fill-opacity="0.07" stroke="#b8a6ff" stroke-opacity="0.7"/>
+    <text x="950" y="110" font-size="15" font-weight="800" fill="#efeaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">trips/&lt;slug&gt;/</text>
+    <g font-size="12">
+      <rect x="946" y="122" width="198" height="56" rx="9" fill="#0b1d3a"/>
+      <text x="960" y="145" font-size="14" font-weight="700" fill="#efeaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">plan.md</text>
+      <text x="960" y="164" fill="#c9c0f0">itinerary · 3 bundles · links</text>
+
+      <rect x="946" y="190" width="198" height="56" rx="9" fill="#0b1d3a"/>
+      <text x="960" y="213" font-size="14" font-weight="700" fill="#efeaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">bundles.json</text>
+      <text x="960" y="232" fill="#c9c0f0">totals via tripper total</text>
+
+      <rect x="946" y="268" width="198" height="56" rx="9" fill="#0b1d3a"/>
+      <text x="960" y="291" font-size="14" font-weight="700" fill="#efeaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">scout/*.json</text>
+      <text x="960" y="310" fill="#c9c0f0">one file per scout</text>
+
+      <rect x="946" y="420" width="198" height="56" rx="9" fill="#0b1d3a"/>
+      <text x="960" y="443" font-size="14" font-weight="700" fill="#efeaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">cache/</text>
+      <text x="960" y="462" fill="#c9c0f0">raw API responses</text>
+
+      <rect x="946" y="488" width="198" height="56" rx="9" fill="#0b1d3a"/>
+      <text x="960" y="511" font-size="14" font-weight="700" fill="#efeaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">data/usage.json</text>
+      <text x="960" y="530" fill="#c9c0f0">monthly quota counters</text>
+
+      <text x="1045" y="580" font-size="11.5" text-anchor="middle" fill="#9d93c9">all local · all gitignored</text>
+    </g>
+
+    <!-- arrows into outputs -->
+    <line x1="900" y1="150" x2="944" y2="150" stroke="#b8a6ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="900" y1="296" x2="944" y2="296" stroke="#b8a6ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="900" y1="448" x2="944" y2="448" stroke="#b8a6ff" stroke-width="2" marker-end="url(#a)" />
+    <line x1="900" y1="516" x2="944" y2="516" stroke="#b8a6ff" stroke-width="2" marker-end="url(#a)" />
+
+    <!-- legend -->
+    <g font-size="12" fill="#8fb0d4">
+      <line x1="40" y1="712" x2="80" y2="712" stroke="#8fb0d4" stroke-width="2"/><text x="90" y="716">data flow</text>
+      <line x1="180" y1="712" x2="220" y2="712" stroke="#8fb0d4" stroke-width="2" stroke-dasharray="5 5"/><text x="230" y="716">fallback</text>
+      <line x1="320" y1="712" x2="360" y2="712" stroke="#ffcf7a" stroke-width="2"/><text x="370" y="716">orchestration</text>
+      <text x="1160" y="716" text-anchor="end">Research and links only · tripper never books, pays or logs in</text>
+    </g>
+  </g>
+</svg>
